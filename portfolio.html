@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="Logo" width="100">
+            </div>
+            <h1>SREE Krishna Enterprises</h1>
+            <h2>Welcome to sree krishna enterprises</h2>
+        </header>
+
+        <nav>
+             
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="services">Services</button>
+            <button class="filter-btn" data-filter="materials">Materials</button>
+            <button class="filter-btn" data-filter="pojaris">Pojaris</button>
+        </nav>
+
+        <div class="content" id="providing online services"></div>
+    </div>
+
+    <script>
+        const portfolioData = {
+            services: [
+                { title: 'MY POOJARI', desc: 'ONLINE SERVICE SYSTEM', category: 'AVAILABLE' },
+                { title: 'POOJA ', desc: 'ALL MATERIALS REQUIRED FOR POJJAS', category: 'projects' },
+                { title: 'SERVICES', desc: 'MY PANTHULU', category: 'ONLINE REGISTERING' }
+            ],
+            materials: [
+                { title: 'SMARTHAM', desc: 'COMPLETION OF SMARTHAM', category: 'VEDHAM' },
+                { title: 'VEDHAM', desc:'MARRIAGES,HOUSE WRAMING', category: 'HIGHLY EDUCATED PRIESTS' },
+                { title: 'PERFORMES IN A HIGH CATEGORISED', desc: 'performs  rituals ', category: 'yajurvedham' }
+            ],
+            pojaris: [
+                { title: 'About Me', desc: 'copleted smartham experience of 25 years', category: 'krishna mohan sarma.m' }
+            ]
+        };
+
+        const contentDiv = document.getElementById('providing online services');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderContent(filter = 'all') {
+            contentDiv.innerHTML = '';
+            let items = [];
+
+            if (filter === 'all') {
+                items = [...portfolioData.services, ...portfolioData.materials, ...portfolioData.pojaris];
+            } else {
+                items = portfolioData[filter] || [];
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p>`;
+                contentDiv.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderContent(btn.dataset.filter);
+            });
+        });
+
+        renderContent();
+    </script>
+</body>
+</html>
